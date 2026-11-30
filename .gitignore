@@ -1,0 +1,7 @@
+data/*.csv
+data/*.CSV
+__pycache__/
+*.pyc
+*.pkl
+.ipynb_checkpoints/
+.env

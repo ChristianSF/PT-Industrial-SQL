@@ -1,0 +1,33 @@
+\begin{tabular}{llrrrrrrrr}
+\toprule
+model & dataset & executions & first\_attempt\_failed & mean\_retries & ERR\_exec & ERR\_correct & EX\_first & EX\_final & retry\_gain\_pp \\
+\midrule
+boto-9b & os & 44 & 44 & 2.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+boto-9b & pdm & 52 & 52 & 2.0 & 1.9 & 0.0 & 0.0 & 0.0 & 0.0 \\
+boto-9b & wise & 28 & 27 & 1.9 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+cabrallama3-8b & os & 44 & 5 & 0.2 & 20.0 & 0.0 & 36.4 & 36.4 & 0.0 \\
+cabrallama3-8b & pdm & 52 & 2 & 0.1 & 50.0 & 0.0 & 53.8 & 53.8 & 0.0 \\
+cabrallama3-8b & wise & 28 & 7 & 0.5 & 14.3 & 0.0 & 50.0 & 50.0 & 0.0 \\
+gemini-2.5-flash & os & 132 & 1 & 0.0 & 100.0 & 100.0 & 93.9 & 94.7 & 0.8 \\
+gemini-2.5-flash & pdm & 156 & 0 & 0.0 & NaN & NaN & 96.8 & 96.8 & 0.0 \\
+gemini-2.5-flash & wise & 84 & 2 & 0.0 & 100.0 & 100.0 & 94.0 & 96.4 & 2.4 \\
+gpt-4.1-mini & os & 132 & 0 & 0.0 & NaN & NaN & 98.5 & 98.5 & 0.0 \\
+gpt-4.1-mini & pdm & 156 & 0 & 0.0 & NaN & NaN & 96.2 & 96.2 & 0.0 \\
+gpt-4.1-mini & wise & 84 & 0 & 0.0 & NaN & NaN & 89.3 & 89.3 & 0.0 \\
+qwen2.5-7b & os & 44 & 0 & 0.0 & NaN & NaN & 63.6 & 63.6 & 0.0 \\
+qwen2.5-7b & pdm & 52 & 4 & 0.1 & 75.0 & 50.0 & 76.9 & 80.8 & 3.8 \\
+qwen2.5-7b & wise & 28 & 1 & 0.0 & 100.0 & 0.0 & 64.3 & 64.3 & 0.0 \\
+r1-distill-7b & os & 44 & 10 & 0.4 & 40.0 & 10.0 & 20.5 & 22.7 & 2.3 \\
+r1-distill-7b & pdm & 52 & 19 & 0.5 & 63.2 & 36.8 & 44.2 & 57.7 & 13.5 \\
+r1-distill-7b & wise & 28 & 5 & 0.3 & 80.0 & 40.0 & 46.4 & 53.6 & 7.1 \\
+sabia-4 & os & 132 & 0 & 0.0 & NaN & NaN & 94.7 & 94.7 & 0.0 \\
+sabia-4 & pdm & 156 & 0 & 0.0 & NaN & NaN & 98.1 & 98.1 & 0.0 \\
+sabia-4 & wise & 84 & 3 & 0.0 & 100.0 & 100.0 & 94.0 & 97.6 & 3.6 \\
+sabiazinho-4 & os & 132 & 7 & 0.1 & 71.4 & 0.0 & 84.8 & 84.8 & 0.0 \\
+sabiazinho-4 & pdm & 156 & 5 & 0.1 & 20.0 & 0.0 & 91.7 & 91.7 & 0.0 \\
+sabiazinho-4 & wise & 84 & 3 & 0.0 & 100.0 & 66.7 & 67.9 & 70.2 & 2.4 \\
+tucano2-3.7b & os & 44 & 19 & 0.8 & 15.8 & 10.5 & 18.2 & 22.7 & 4.5 \\
+tucano2-3.7b & pdm & 52 & 17 & 0.6 & 52.9 & 17.6 & 30.8 & 36.5 & 5.8 \\
+tucano2-3.7b & wise & 28 & 13 & 0.8 & 30.8 & 7.7 & 17.9 & 21.4 & 3.6 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,13 @@
+dataset,group,models,EX,group_label
+os,A,"gemini-2.5-flash, gpt-4.1-mini",88.25757575757575,Proprietary APIs
+os,B,"sabia-4, sabiazinho-4",78.4090909090909,Maritaca AI
+os,C-multi,"qwen2.5-7b, r1-distill-7b",39.77272727272727,Open-weight multilingual
+os,C-pt,"boto-9b, cabrallama3-8b, tucano2-3.7b",18.939393939393938,Open-weight Portuguese
+pdm,A,"gemini-2.5-flash, gpt-4.1-mini",88.78205128205127,Proprietary APIs
+pdm,B,"sabia-4, sabiazinho-4",87.17948717948718,Maritaca AI
+pdm,C-multi,"qwen2.5-7b, r1-distill-7b",65.38461538461539,Open-weight multilingual
+pdm,C-pt,"boto-9b, cabrallama3-8b, tucano2-3.7b",28.84615384615385,Open-weight Portuguese
+wise,A,"gemini-2.5-flash, gpt-4.1-mini",78.57142857142858,Proprietary APIs
+wise,B,"sabia-4, sabiazinho-4",63.0952380952381,Maritaca AI
+wise,C-multi,"qwen2.5-7b, r1-distill-7b",53.57142857142857,Open-weight multilingual
+wise,C-pt,"boto-9b, cabrallama3-8b, tucano2-3.7b",19.047619047619047,Open-weight Portuguese
