@@ -5,3 +5,11 @@ __pycache__/
 *.pkl
 .ipynb_checkpoints/
 .env
+
+# manuscript (Overleaf) files are not part of this repository
+main.tex
+ResponseLetter.tex
+references.bib
+*.zip
+imgs/
+overleaf*/
