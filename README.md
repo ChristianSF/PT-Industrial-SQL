@@ -28,8 +28,9 @@ t2sql_bench/          benchmark and pipeline (Python package)
   evaluate.py             strict and relaxed execution accuracy, PCM
   rescore.py              offline re-scoring of a results CSV
   analysis.py             bootstrap CIs, McNemar + Holm, tables and figures
-notebooks/benchmark_colab.ipynb   notebook used to run all experiments on Google Colab
-results/results.csv               all 12,400 executions (one row per question x model x config x run)
+notebooks/benchmark_colab.ipynb   notebook used to run the main experiments on Google Colab
+notebooks/qwen14b_colab.ipynb     notebook used to run Qwen2.5-14B-Instruct (separate results file, merged afterwards)
+results/results.csv               all 12,896 executions (one row per question x model x config x run)
 report/relaxed, report/strict     tables (.csv, .tex) and figures for both forms of EX
 ```
 

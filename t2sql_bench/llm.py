@@ -37,6 +37,9 @@ MODELS: Dict[str, dict] = {
     "sabiazinho-4":     dict(backend="api", provider="maritaca", id="sabiazinho-4",     group="B"),
     # Group C — open-weight, run locally
     "qwen2.5-7b":       dict(backend="hf", id="Qwen/Qwen2.5-7B-Instruct",                group="C-multi"),
+    # Added in the revision to test whether a larger local model closes the gap to the
+    # APIs.  ~9 GB in 4-bit: fits a 16 GB T4.
+    "qwen2.5-14b":      dict(backend="hf", id="Qwen/Qwen2.5-14B-Instruct",               group="C-multi"),
     "r1-distill-7b":    dict(backend="hf", id="deepseek-ai/DeepSeek-R1-Distill-Qwen-7B", group="C-multi", max_new_tokens=2048),
     "tucano2-3.7b":     dict(backend="hf", id="Polygl0t/Tucano2-qwen-3.7B-Instruct",     group="C-pt"),
     "cabrallama3-8b":   dict(backend="hf", id="botbotrobotics/CabraLlama3-8b",           group="C-pt"),
