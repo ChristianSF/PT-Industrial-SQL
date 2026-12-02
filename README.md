@@ -30,7 +30,8 @@ t2sql_bench/          benchmark and pipeline (Python package)
   analysis.py             bootstrap CIs, McNemar + Holm, tables and figures
 notebooks/benchmark_colab.ipynb   notebook used to run the main experiments on Google Colab
 notebooks/qwen14b_colab.ipynb     notebook used to run Qwen2.5-14B-Instruct (separate results file, merged afterwards)
-results/results.csv               all 12,896 executions (one row per question x model x config x run)
+notebooks/qwen3_4b_colab.ipynb    notebook used to run Qwen3-4B, the multilingual counterpart of Tucano2 (same base model)
+results/results.csv               all 13,392 executions of eleven models (one row per question x model x config x run)
 report/relaxed, report/strict     tables (.csv, .tex) and figures for both forms of EX
 ```
 

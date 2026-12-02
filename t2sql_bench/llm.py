@@ -42,6 +42,11 @@ MODELS: Dict[str, dict] = {
     "qwen2.5-14b":      dict(backend="hf", id="Qwen/Qwen2.5-14B-Instruct",               group="C-multi"),
     "r1-distill-7b":    dict(backend="hf", id="deepseek-ai/DeepSeek-R1-Distill-Qwen-7B", group="C-multi", max_new_tokens=2048),
     "tucano2-3.7b":     dict(backend="hf", id="Polygl0t/Tucano2-qwen-3.7B-Instruct",     group="C-pt"),
+    # Multilingual counterpart of Tucano2 (both start from Qwen3-4B-Base): isolates the
+    # effect of Portuguese specialization at fixed base model and size.  Qwen3's hybrid
+    # thinking mode is switched off so that it answers directly, like the other models.
+    "qwen3-4b":         dict(backend="hf", id="Qwen/Qwen3-4B",                           group="C-multi",
+                             chat_template_kwargs={"enable_thinking": False}),
     "cabrallama3-8b":   dict(backend="hf", id="botbotrobotics/CabraLlama3-8b",           group="C-pt"),
     # Boto-9B ignores the SQL-only instruction and loops on step-by-step prose until the
     # token limit (pilot: 7/7 questions hit 3x1024 tokens, ~5 min each on a T4).  384 new
@@ -131,7 +136,9 @@ class ApiLLM(LLM):
 
 
 class HfLLM(LLM):
-    def __init__(self, name: str, model_id: str, max_new_tokens: int = 1024, load_in_4bit: bool = True):
+    def __init__(self, name: str, model_id: str, max_new_tokens: int = 1024, load_in_4bit: bool = True,
+                 chat_template_kwargs: Optional[dict] = None):
+        self.chat_template_kwargs = dict(chat_template_kwargs or {})
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
         self.name, self.model_id, self.max_new_tokens = name, model_id, max_new_tokens
@@ -162,7 +169,8 @@ class HfLLM(LLM):
         t0 = time.time()
         if getattr(self.tok, "chat_template", None):
             try:
-                prompt = self.tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+                prompt = self.tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True,
+                                                      **self.chat_template_kwargs)
             except Exception as e:  # noqa: BLE001
                 # Gemma-2-based models (e.g. Boto-9B) reject the system role: prepend the
                 # system text to the first user turn, the standard workaround for Gemma.
@@ -172,7 +180,8 @@ class HfLLM(LLM):
                 rest = [dict(m) for m in messages if m["role"] != "system"]
                 if rest and rest[0]["role"] == "user":
                     rest[0]["content"] = f"{sys_txt}\n\n{rest[0]['content']}"
-                prompt = self.tok.apply_chat_template(rest, tokenize=False, add_generation_prompt=True)
+                prompt = self.tok.apply_chat_template(rest, tokenize=False, add_generation_prompt=True,
+                                                      **self.chat_template_kwargs)
         else:
             prompt = "\n\n".join(m["content"] for m in messages) + "\n\n"
         inputs = self.tok(prompt, return_tensors="pt").to(self.model.device)
@@ -210,4 +219,5 @@ def load_llm(name: str, **overrides) -> LLM:
     cfg = {**MODELS[name], **overrides}
     if cfg["backend"] == "api":
         return ApiLLM(name, cfg["provider"], cfg["id"], max_tokens=cfg.get("max_tokens", 512))
-    return HfLLM(name, cfg["id"], max_new_tokens=cfg.get("max_new_tokens", 1024))
+    return HfLLM(name, cfg["id"], max_new_tokens=cfg.get("max_new_tokens", 1024),
+                 chat_template_kwargs=cfg.get("chat_template_kwargs"))

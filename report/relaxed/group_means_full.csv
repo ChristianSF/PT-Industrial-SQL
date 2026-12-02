@@ -1,13 +1,13 @@
 dataset,group,models,EX,group_label
 os,A,"gemini-2.5-flash, gpt-4.1-mini",96.5909090909091,Proprietary APIs
 os,B,"sabia-4, sabiazinho-4",89.77272727272727,Maritaca AI
-os,C-multi,"qwen2.5-14b, qwen2.5-7b, r1-distill-7b",58.333333333333336,Open-weight multilingual
+os,C-multi,"qwen2.5-14b, qwen2.5-7b, qwen3-4b, r1-distill-7b",58.52272727272727,Open-weight multilingual
 os,C-pt,"boto-9b, cabrallama3-8b, tucano2-3.7b",19.6969696969697,Open-weight Portuguese
 pdm,A,"gemini-2.5-flash, gpt-4.1-mini",96.47435897435898,Proprietary APIs
 pdm,B,"sabia-4, sabiazinho-4",94.87179487179486,Maritaca AI
-pdm,C-multi,"qwen2.5-14b, qwen2.5-7b, r1-distill-7b",76.28205128205128,Open-weight multilingual
+pdm,C-multi,"qwen2.5-14b, qwen2.5-7b, qwen3-4b, r1-distill-7b",76.92307692307692,Open-weight multilingual
 pdm,C-pt,"boto-9b, cabrallama3-8b, tucano2-3.7b",30.128205128205128,Open-weight Portuguese
 wise,A,"gemini-2.5-flash, gpt-4.1-mini",92.85714285714286,Proprietary APIs
 wise,B,"sabia-4, sabiazinho-4",83.92857142857142,Maritaca AI
-wise,C-multi,"qwen2.5-14b, qwen2.5-7b, r1-distill-7b",69.04761904761905,Open-weight multilingual
+wise,C-multi,"qwen2.5-14b, qwen2.5-7b, qwen3-4b, r1-distill-7b",58.92857142857143,Open-weight multilingual
 wise,C-pt,"boto-9b, cabrallama3-8b, tucano2-3.7b",23.80952380952381,Open-weight Portuguese
